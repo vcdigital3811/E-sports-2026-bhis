@@ -91,7 +91,8 @@ input.f,textarea.f{width:100%;font:inherit;padding:9px 11px;border:1.5px solid v
 const BUILT_IN = [
 {title:"Dead Hour",repo:"https://github.com/vcdigital3811/Dead-Hour",desc:"Survive the zombie apocalypse.",by:"Vivaan Chawla",rules:["Survive the zombie apocalypse for as long as you can.","Stay away from the zombies, they can hurt you.","Buy a med kit before the round starts, then use it to heal yourself during the round.","If your health runs out, the game is over.","The player who stays alive the longest wins."],tags:["Survival"]},
 {title:"Apex Horizon",repo:"https://github.com/vivaanc235/Apex-Horizon",desc:"Drive and race.",by:"Vivaan Chawla",rules:["Drive and race to the finish.","Stay on the road and avoid crashing.","The first player to finish wins."],tags:["Racing"]},
-{title:"Tetris",repo:"https://github.com/vcdigital3811/Tetris",desc:"Stack the falling blocks and clear lines.",by:"Aarav Majumder",rules:["Blocks of different shapes fall from the top.","Move and rotate each block to fit it into place.","Fill a whole horizontal row to clear it and score points.","If the blocks stack up to the top, the game is over.","The player with the highest score wins."],tags:["Arcade"]}
+{title:"Tetris",repo:"https://github.com/vcdigital3811/Tetris",desc:"Stack the falling blocks and clear lines.",by:"Aarav Majumder",rules:["Blocks of different shapes fall from the top.","Move and rotate each block to fit it into place.","Fill a whole horizontal row to clear it and score points.","If the blocks stack up to the top, the game is over.","The player with the highest score wins."],tags:["Arcade"]},
+{title:"Clash Royale",ios:"https://apps.apple.com/us/app/clash-royale/id1053012308",android:"https://play.google.com/store/apps/details?id=com.supercell.clashroyale",desc:"Build a battle deck and outsmart your opponent in fast real-time battles.",by:"Supercell",rules:["Build a deck of battle cards.","Play your cards in real time to attack the enemy towers.","Destroy more towers than your opponent to win."],tags:["Strategy"]}
 ];
 
 const KEY = "sp-games-v1";
@@ -138,7 +139,7 @@ function render() {
       
       <div class="body"><div class="cat">${esc((g.tags || [])[0] || "game")}</div><h3>${esc(g.title)}</h3><p>${esc(g.desc || "")}</p>${g.by ? `<div class="by">By ${esc(g.by)}</div>` : ""}
       <div class="chips">${esc((g.tags || []).join(", "))}</div>
-      <div class="acts"><a class="btn sm pri" href="${esc(safe(playUrl(g)))}" target="_blank" rel="noopener">Play</a><button class="btn sm" data-rules="${esc(g.title)}">Rules</button>
+      <div class="acts">${g.ios || g.android ? `${g.ios ? `<a class="btn sm pri" href="${esc(safe(g.ios))}" target="_blank" rel="noopener">iOS</a>` : ""}${g.android ? `<a class="btn sm pri" href="${esc(safe(g.android))}" target="_blank" rel="noopener">Android</a>` : ""}` : `<a class="btn sm pri" href="${esc(safe(playUrl(g)))}" target="_blank" rel="noopener">Play</a>`}<button class="btn sm" data-rules="${esc(g.title)}">Rules</button>
       
       ${g.own ? `<button class="btn sm" data-del="${g.i}">Remove</button>` : ""}</div></div></article>`;
   }).join("");
@@ -154,7 +155,7 @@ $("grid").addEventListener("click", e => {
 });
 $("rc").onclick = () => $("rdlg").close();
 // Paste your Google Drive circular link between the quotes:
-const INFO_URL = "";
+const INFO_URL = "https://drive.google.com/file/d/1wRtBLCrdA1OOiGpE9A1tKObLm1tzN74q/view?usp=sharing";
 $("info").onclick = () => {
   if (INFO_URL) window.open(INFO_URL, "_blank", "noopener");
   else $("infomsg").textContent = "Link coming soon.";
